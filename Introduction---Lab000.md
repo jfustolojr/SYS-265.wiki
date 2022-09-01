@@ -74,3 +74,15 @@ Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
 Install-ADDSForest -DomainName *domain_name*
 ```
 ## MGMT01 - Windows Server 2019 GUI
+After changing the administrator password (prompted), I configured this machine's network settings by right-clicking the Windows icon, selecting Powershell, and entering ```sconfig:```
+1. Select option 2 to change the machine's hostname ```mgmt01-joseph```
+2. Check option 5 to see if Windows updates are set to "Manual." If not, select this option and change it.
+3. Select option 8 to configure networking settings, enter the interface index number (1 by default), and select 1 for the Network Adapter Address
+    * The IP will be static
+    * Set the IP address ```10.0.5.5```
+    * Set the subnet mask ```255.255.255.0```
+    * Set the default gateway ```10.0.5.2```
+4. Select option 2 while still in the interface menu to configure DNS options
+    * Set the Preferred DNS. This time, set it to the AD server's IP ```10.0.5.5```
+
+_Remember to restart the server for the hostname changes to apply!_
