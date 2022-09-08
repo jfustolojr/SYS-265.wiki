@@ -52,4 +52,23 @@ group myROGroup v2c myNetwork
 view all included .1 80
 access myROGroup "" any noauth exact all none none
 ```
-3. 
+3. Using mgmt01, install SNMP services onto ad01.
+  * Select Manage> Add Roles and Features
+  * Select ad01 when choosing the server
+  * Under Features, select SNMP Service
+  * Click Install
+4. Install SNMP-Tools Remote Administration on mgmt01
+  * Select Manage> Add Roles and Features
+  * Select ad01 when choosing the server
+  * Under Features, select Remote Server Administration Tools > Feature Administration Tools > SNMP Server Tools and SNMP Tools
+  * Allow other features to be installed
+  * Click install
+5. Finish SNMP configuration on ad01
+  * Right-click ad01 in the available servers and select "Windows Powershell"
+  * Allow SNMP through the firewall with ```Set-NetFirewallRule -DisplayGroup "Remote Event Log Management" -Enabled True```
+  * Right-click ad01 in the same server screen and select "Computer Management"
+  * Select Services and Applications > Services > SNMP Service
+  * Add the community using the community string and add nmon01 to the accepted hosts
+  * Restart the SNMP service
+  * Test a snmpwalk to ad01
+6. Test using a tcpdump on web01 ```sudo tcpdump -i ens192 port 161 -c10 -AAA``` and send a snmpwalk to web01 from nmon01.
