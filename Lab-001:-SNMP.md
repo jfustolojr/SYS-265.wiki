@@ -38,3 +38,18 @@ This lab involves configuring web01 and installing SNMP tools on most devices.
   * Edit /etc/ssh/sshd_config
   * Uncomment ```#PermitRootLogin``` and set to ```no```
 6. Attempt to access via PuTTY or Powershell from mgmt01
+## Installing SNMP
+1. On nmon01, install and test the SNMP client 
+  * Install: ```sudo yum install net-snmp-utils```
+  * Test: ```snmpwalk -Os -c <community_string> -v2c <fw01-hostname> system```
+2. On web01, install snmpd ```sudo yum install net-snmp-utils net-snmp```
+  * Make a backup of the snmpd.conf file ```cp /etc/snmp/snmpd.conf ~/snmpd.conf.backup```
+  * Create a new snmpd.conf that contains the following:
+
+```bash
+com2sec myNetwork 10.0.5.0/24 <community_string>
+group myROGroup v2c myNetwork
+view all included .1 80
+access myROGroup "" any noauth exact all none none
+```
+3. 
