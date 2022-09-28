@@ -57,3 +57,45 @@ Docker Compose is an extension of Docker that allows for multi-container environ
 2. Change its permissions and verify the installation worked:
     * ```sudo chmod +x /usr/local/bin/docker-compose```
     * ```docker-compose --version```
+
+## WordPress and Docker
+Creating a WordPress project with Docker:
+1. Create an empty project directory and move into it.
+2. Copy the following text into docker-compose.yml, changing entries as needed:
+```bash
+services:
+  db:
+    # We use a mariadb image which supports both amd64 & arm64 architecture
+    image: mariadb:10.6.4-focal
+    # If you really want to use MySQL, uncomment the following line
+    #image: mysql:8.0.27
+    command: '--default-authentication-plugin=mysql_native_password'
+    volumes:
+      - db_data:/var/lib/mysql
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=somewordpress
+      - MYSQL_DATABASE=wordpress
+      - MYSQL_USER=wordpress
+      - MYSQL_PASSWORD=wordpress
+    expose:
+      - 3306
+      - 33060
+  wordpress:
+    image: wordpress:latest
+    volumes:
+      - wp_data:/var/www/html
+    ports:
+      - 80:80
+    restart: always
+    environment:
+      - WORDPRESS_DB_HOST=db
+      - WORDPRESS_DB_USER=wordpress
+      - WORDPRESS_DB_PASSWORD=wordpress
+      - WORDPRESS_DB_NAME=wordpress
+volumes:
+  db_data:
+  wp_data:
+```
+3. Run ```docker compose up -d``` from the directory.
+4. Access the WordPress site from a web browser.
