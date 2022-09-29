@@ -6,7 +6,7 @@ For this project, I decided to construct a docker environment that allowed both 
 2. Within this directory, I created another called ```python```
 3. There were four files necessary to accomplish this. In the main directory, I placed my ```docker-compose.yml```. In the ```python``` directory, I added ```main.py, Dockerfile,``` and ```requirements.txt```
 
-## [docker-compose.yml](temp_link)
+## [docker-compose.yml](https://github.com/jfustolojr/SYS-265/blob/main/docker-compose.yml)
 1. Within my docker-compose.yml document, I built a MySQL server with the following settings:
     ```bash
     image: mysql:8.0.28
@@ -24,7 +24,7 @@ For this project, I decided to construct a docker environment that allowed both 
       - "mysql"
     ```
 
-## [main.py](temp_link)
+## [main.py](https://github.com/jfustolojr/SYS-265/blob/main/main.py)
 I won't go into the specific lines of code here. They can be found using the link above. I will, however, describe the functionality of the code below.
 * ```mydb = mysql.connect```
   * This section of code allows the program to connect to the MySQL server in the docker container. This section of code also gave me the most headache :(
@@ -36,10 +36,10 @@ I won't go into the specific lines of code here. They can be found using the lin
 * ```if __name__ == "__main__":```
   * The main function that runs when the docker container starts.
 
-## [requirements.txt](temp_link)
+## [requirements.txt](https://github.com/jfustolojr/SYS-265/blob/main/requirements.txt)
 This is a simple text file including the names of all the dependencies of main.py (see Dockerfile below for its use).
 
-## [Dockerfile](temp_link)
+## [Dockerfile](https://github.com/jfustolojr/SYS-265/blob/main/Dockerfile)
 This Dockerfile is called on by docker-config.yml and outlines how the python environment will run. The commands are:
 * ```FROM python:3.7.13-slim```
   * Specifies which version/docker image of python I will be using
