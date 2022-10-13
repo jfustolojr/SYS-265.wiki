@@ -17,6 +17,7 @@ I then created an RSA keypair to be used with SSH logins, ensured ssh-agent was 
 ssh-keygen
 eval $(ssh-agent)
 ssh-add -t 14400
+ssh-copy-id deployer@<linux_machine>
 ```
 Finally, I verified everything was working by SSH-ing into each box and using ```sudo -i```. None of these should prompt for a password.
 # Running Ansible in Ad-Hoc Mode
