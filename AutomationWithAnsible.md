@@ -69,3 +69,13 @@ ansible-playbook -i inventory.txt roles/apache.yml
 ansible-playbook -i inventory.txt roles/git.yml
 ```
 I was then able to access apache on ansible2-joseph and configure git on ansible1-joseph.
+## Configuring Windows
+To add Windows machines, we first need to install SSH on them. We also want the SSH shell to enter into PowerShell instead of a Command Prompt. In an Administrator PowerShell, enter:
+```Powershell
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+Start-Service sshd
+Set-Service -Name sshd -StartupType 'Automatic'
+Set-ItemProperty "HKLM:\Software\Microsoft\Powershell\1\ShellIds" -Name ConsolePrompting -Value $true
+New-ItemProperty HKLM:\SOFTWARE\OpenSSH -Name DefaultShell -Value "C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe" -PropertyType String -Force
+```
+We will use ansible to install Firefox, 7zip, and Notepad++ with windows_chocolatey. The playbook can be found [here](https://github.com/jfustolojr/SYS-265/blob/main/controller/windows_software.yml). In this example, we can just run the playbook and windows_chocolatey will be installed automatically. 
