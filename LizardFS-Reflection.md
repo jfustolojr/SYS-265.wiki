@@ -1,0 +1,8 @@
+## Installation
+The installation of the ubuntu packages was easy, but troubleshooting the initial setup was irritating. The config files, in the documentation, are supposed to be in ```/etc/lizardfs.``` However, they are included as examples in a ```/usr/share``` subdirectory. There is also supposed to be an empty metadata file in ```/var/lizardfs,``` a copy of which is provided in the same directory. Finally, when starting the master server, the metadata file is populated with information, which caused ours to fail. Deleting the file and re-copying the provided sample file fixed our issue, but it is strange this happens in the first place
+
+## Configuration
+We were planning on using LizardFS with default settings but it didn't work for our environment. We created a share with a few MB of storage, and the client reported that the share was instantly full. We also could not add any files to the resulting, mounted share. Apparently, there's a default setting that will report any drive space under 4GiB as 100% full and LizardFS will prevent any data from being written to the share. By uncommenting the setting in the config file and changing it to 2MiB, we were able to get the file share working.
+
+## Usage
+For our simple tests, using the DFS was pretty straightforward. The web interface is great for monitoring the health of the DFS. Ideally, we would want to spend more time learning the advanced settings before deploying it in an organization, but it is a great tool out-of-box given the deployer knows how to make the installation changes.
