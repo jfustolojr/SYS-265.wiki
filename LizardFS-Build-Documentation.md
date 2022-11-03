@@ -1,3 +1,4 @@
+![LizardFS Build Topology](https://github.com/jfustolojr/SYS-265/blob/main/images/Topology.PNG)
 # 1- Network Configuration:
 Our Network includes the following VMs:
 
@@ -28,10 +29,7 @@ After saving the file run the command below:
 ## Windows
 
 Open `Network & Internet settings`, then click on `Change adapter options`. Which will show Ethernet0 depending on the used adapter. Open the properties and select `Internet Protocol Version 4` and set the IP Address according to what was provided. You can see an  example in Figure 1-1.
-
-
-Figure 1-1: Windows network settings
-
+![Windows Networking Settings](https://github.com/jfustolojr/SYS-265/blob/main/images/Windows_Net.PNG)
 ## Edit /etc/hosts
 
 On all VMs you need to have these entries in your `/etc/hosts`:
@@ -73,8 +71,7 @@ Where the file share we configured is relatively small, there is one necessary c
 
 In `mfshdd.cfg` add a line where your disks are located at. You can see an example in Figure 1-2.
 
-Figure 1-2: Chunkserver disks
-
+![Mount Points on the Chunk Server](https://github.com/jfustolojr/SYS-265/blob/main/images/Mounts.PNG)
 
 Then, copy the files to lizardfs and restart the service.
 ```bash
@@ -103,8 +100,7 @@ Make sure to change the owner of the directory to the `lizardfs` user and group:
 # 4- Windows Installation
 Install Lizardfs windows client from [here](https://lizardfs.com/windows-client). Run the downloaded binary and leave everything to the default. After that start Lizardfs and make it connect to mfsmaster as seen in Figure 1-3.
 
-
-Figure 1-3: Lizardfs Windows client
+![LizardFS Windows Client](https://github.com/jfustolojr/SYS-265/blob/main/images/Windows_Client.PNG)
 
 ## Configuring IIS
 
