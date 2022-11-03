@@ -29,7 +29,9 @@ After saving the file run the command below:
 ## Windows
 
 Open `Network & Internet settings`, then click on `Change adapter options`. Which will show Ethernet0 depending on the used adapter. Open the properties and select `Internet Protocol Version 4` and set the IP Address according to what was provided. You can see an  example in Figure 1-1.
+
 ![Windows Networking Settings](https://github.com/jfustolojr/SYS-265/blob/main/images/Windows_Net.PNG)
+
 ## Edit /etc/hosts
 
 On all VMs you need to have these entries in your `/etc/hosts`:
